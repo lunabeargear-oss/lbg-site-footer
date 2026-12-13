@@ -1,5 +1,5 @@
 /* Luna Bear Gear - catalog tweaks (WS-139). Loaded site-wide; every feature checks its own page and never throws.
-   1) /lunas-1st-quality-catalog: swap the 4410 card for our own 4410 listing.
+   1) /lunas-1st-quality-catalog: swap the 4410 and 9018 cards for our own listings.
    2) Light "Also available as a warehouse irregular" row on first-quality catalog product pages and in /cart.
    3) Any link to /ss-catalog/p/<slug> is pointed at /lunas-1st-quality-catalog/p/<slug>. */
 (function () {
@@ -8,6 +8,11 @@
     var pth = location.pathname.replace(/\/+$/, "");
     if (pth === "/lunas-1st-quality-catalog/p/comfort-colors-4410-unisex-garment-dyed-heavyweight-long-sle") {
       location.replace("/shop/p/adult-heavyweight-long-sleeve-pocket-tee" + location.search + location.hash);
+      return;
+    }
+    /* Old catalog 9018 product page -> our own 9018 single-tee page (exact path only; keeps the query string). */
+    if (pth === "/lunas-1st-quality-catalog/p/comfort-colors-9018-youth-garment-dyed-heavyweight-t-shirt") {
+      location.replace("/shop/p/comfort-colors-9018-youth-garment-dyed-tee-1st-quality" + location.search + location.hash);
       return;
     }
     if (window.__lbgCatUpsell) return;
@@ -81,20 +86,20 @@
     }
 
     /* ---- 1) catalog grid: 4410 swap ---- */
-    function swap4410() {
+    function swapCard(K, OLD_ID, OLD_SLUG, OURS) {
       if (location.pathname.replace(/\/+$/, "") !== CAT) return;
-      if (document.querySelector('[data-lbg-cu="4410"]') || window.__lbgCu4410) return;
+      if (document.querySelector('[data-lbg-cu="' + K + '"]') || window['__lbgCu' + K]) return;
       var old = document.querySelector('.product-list-item[data-product-id="' + OLD_ID + '"]');
       if (!old) {
         var a = document.querySelector('.product-list-item-link[href*="' + OLD_SLUG + '"]');
         old = a && a.closest(".product-list-item");
       }
       if (!old || !old.parentNode) return;
-      window.__lbgCu4410 = 1;
+      window['__lbgCu' + K] = 1;
       getItem(OURS).then(safe(function (d) {
-        if (!d || document.querySelector('[data-lbg-cu="4410"]') || !old.parentNode) { window.__lbgCu4410 = 0; return; }
+        if (!d || document.querySelector('[data-lbg-cu="' + K + '"]') || !old.parentNode) { window['__lbgCu' + K] = 0; return; }
         var c = old; /* v2: edit the 4410 card in place (no clone/insert) so the image loader leaves the last grid image alone */
-        c.setAttribute("data-lbg-cu", "4410");
+        c.setAttribute("data-lbg-cu", K);
         c.setAttribute("data-lbg-cu-old", OLD_ID);
         c.setAttribute("data-product-id", d.id);
         c.removeAttribute("style"); c.removeAttribute("aria-hidden");
@@ -116,9 +121,11 @@
           }
           im.removeAttribute("data-lbg-img");
         }
-                window.__lbgCu4410 = 0;
+                window['__lbgCu' + K] = 0;
       }));
     }
+    function swap4410() { swapCard("4410", OLD_ID, OLD_SLUG, OURS); }
+    function swap9018() { swapCard("9018", "6b050d4db3848c5fd8741bc4", "comfort-colors-9018-youth-garment-dyed-heavyweight-t-shirt", "comfort-colors-9018-youth-garment-dyed-tee-1st-quality"); }
 
     /* ---- 2) warehouse irregular row ---- */
     function styleOf(text) {
@@ -236,7 +243,7 @@
     var timer = 0;
     function run() {
       timer = 0;
-      safe(fixLinks)(); safe(swap4410)(); safe(fixSizes)(); safe(productPage)(); safe(cartPage)();
+      safe(fixLinks)(); safe(swap4410)(); safe(swap9018)(); safe(fixSizes)(); safe(productPage)(); safe(cartPage)();
     }
     function sched() { if (!timer) timer = setTimeout(run, 250); }
     function start() {
