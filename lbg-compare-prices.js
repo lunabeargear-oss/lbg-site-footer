@@ -33,7 +33,40 @@
         { name: 'eBay seller feedback', text: '99.4% positive (10,162 ratings)', asOf: 'Dec 13, 2026' }
       ],
       amazonFeedback: true
-    }
+    },
+    /* Added Dec 13, 2026: items whose title matches one of our eBay listings exactly (eBay price only). */
+    "/shop/p/montana-west-fringed-nugget-handbag-coffee": {"site":{"price":"$30.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$34.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/mellow-world-peta-approved-vegan-denim-crossbody-bag": {"site":{"price":"$26.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/ili-new-york-leather-handbags-select-style": {"site":{"price":"$53.99\u2013$66.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$59.99\u2013$74.99","asOf":"Dec 13, 2026","note":"Price depends on the option you pick"}]},
+    "/shop/p/garanimals-assorted-baby-toddler-boys-ankle-socks-10-pack-3-5-years": {"site":{"price":"$12.50","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$12.50","asOf":"Dec 13, 2026"}]},
+    "/shop/p/gold-toe-sport-edition-short-mid-crew-black-size-6-12-5-6-pack": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$19.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/gildan-select-men-s-socks-10-pair-crew-quarter-ankle-no-show": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$19.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/puma-women-men-s-socks": {"site":{"price":"$14.99\u2013$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99\u2013$19.99","asOf":"Dec 13, 2026","note":"Price depends on the option you pick"}]},
+    "/shop/p/prosprints-women-s-sport-cut-socks-3-pack": {"site":{"price":"$14.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/wigwam-men-s-crew-quarter-socks-6-pack": {"site":{"price":"$16.50\u2013$24.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$16.50\u2013$24.99","asOf":"Dec 13, 2026","note":"Price depends on the option you pick"}]},
+    "/shop/p/luna-bear-gear-full-cushion-thermal-crew-socks-3-pack": {"site":{"price":"$14.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/american-outdoorsman-men-s-thermal-crew-socks-3-pack-shoe-size-6-12": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$19.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/lancaster-by-alpaca-calf-socks-3-1-pack": {"site":{"price":"$14.99\u2013$24.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99\u2013$24.99","asOf":"Dec 13, 2026","note":"Price depends on the option you pick"}]},
+    "/shop/p/breyer-american-pharoah-2015-triple-crown-winner": {"site":{"price":"$44.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$49.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/lila-galloping-bay-horse-backpack": {"site":{"price":"$26.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/back-in-the-saddle-women-s-outerwear-select-style-size": {"site":{"price":"$26.99\u2013$30.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99\u2013$34.99","asOf":"Dec 13, 2026","note":"Price depends on the option you pick"}]},
+    "/shop/p/back-in-the-saddle-matagorda-bay-genuine-leather-sandals": {"site":{"price":"$39.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$44.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/ariat-women-s-ellie-sandals-serape-print": {"site":{"price":"$35.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$39.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/naughty-monkey-houston-western-boots-taupe": {"site":{"price":"$75.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$84.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/justin-boots-msl502-tall-riding-boots-tan-rustico": {"site":{"price":"$89.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$99.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/goodarch-women-s-riding-boot-size-4": {"site":{"price":"$35.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$39.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/beast-fashion-women-s-western-lilac-bootie": {"site":{"price":"$66.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$74.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/wspon-the-manta-ray-wide-brim-hat-imperial-watership-collection": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/gt08-the-hampton-sun-hat-imperial-watership-collection": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/wsrab-the-rabbit-island-sun-protection-hat-imperial-watership-collection": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/gt01-the-sun-protech-spf-hat-imperial-watership-collection": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/adult-heavyweight-tank-top": {"site":{"price":"$7.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$15.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/comfort-colors-canvas-cinch-sak": {"site":{"price":"$9.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/foster-grant-leo-gunmetal-mens-readers": {"site":{"price":"$9.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/solar-shield-54-rec-10-amber-lens-full-frame-polarized-clip-on-sunglasses": {"site":{"price":"$9.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/wssea-the-seabird-sport-sun-protection-hat-imperial-watership-collection": {"site":{"price":"$19.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$29.99","asOf":"Dec 13, 2026"}]},
+    "/shop/p/adult-heavyweight-tee": {"site":{"price":"$7.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99\u2013$19.99","asOf":"Dec 13, 2026","note":"Price depends on the option you pick"}]},
+    "/shop/p/ladies-midweight-v-neck-tee": {"site":{"price":"$7.99","asOf":"Dec 13, 2026"},"channels":[{"name":"eBay","price":"$14.99","asOf":"Dec 13, 2026"}]}
   };
 
   function pathKey() {
@@ -64,7 +97,7 @@
     '.lbg-cp-where{display:block;font-weight:600}',
     '.lbg-cp-note{display:block;color:#5f5f5f;font-size:12.5px;margin-top:2px}',
     '.lbg-cp-asof{display:block;color:#8a8a8a;font-size:11.5px;margin-top:2px}',
-    '.lbg-cp-site td{background:#f7f6f3}',
+    '.lbg-cp-site th,.lbg-cp-site td{background:#f7f6f3}',
     '.lbg-cp-fb{margin:0;padding:0;list-style:none;font-size:13px}',
     '.lbg-cp-fb li{padding:6px 0;border-top:1px solid #ece9e4}',
     '.lbg-cp-fb b{font-weight:600}',
@@ -129,7 +162,7 @@
     dialog.appendChild(t);
 
     var ul = el('ul', 'lbg-cp-fb');
-    var fbs = data.feedback.slice();
+    var fbs = (data.feedback || []).slice();
     if (SHOW_AMAZON_FEEDBACK && data.amazonFeedback) fbs.push({ name: 'Amazon seller feedback', text: AMZ_FB.text, asOf: AMZ_FB.asOf });
     fbs.forEach(function (f) {
       var li = el('li');
