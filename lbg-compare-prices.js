@@ -26,7 +26,6 @@
       site: { price: '$14.99', note: 'All sizes', asOf: 'Dec 13, 2026' },
       channels: [
         { name: 'Amazon', price: 'From $19.99', note: 'Most sizes and colors $19.99\u2013$24.99; 2XL and 3XL mostly $24.99', asOf: 'Dec 10, 2026' },
-        { name: 'eBay', price: 'From $16.99', note: 'S\u2013XL $16.99; 2XL\u20134XL $17.99', asOf: 'Dec 13, 2026' },
         { name: 'eBay', price: '$19.99\u2013$24.99', note: 'New with tags', asOf: 'Dec 13, 2026' }
       ],
       feedback: [
