@@ -87,8 +87,9 @@
       window.__lbgCu4410 = 1;
       getItem(OURS).then(safe(function (d) {
         if (!d || document.querySelector('[data-lbg-cu="4410"]') || !old.parentNode) { window.__lbgCu4410 = 0; return; }
-        var c = old.cloneNode(true);
+        var c = old; /* v2: edit the 4410 card in place (no clone/insert) so the image loader leaves the last grid image alone */
         c.setAttribute("data-lbg-cu", "4410");
+        c.setAttribute("data-lbg-cu-old", OLD_ID);
         c.setAttribute("data-product-id", d.id);
         c.removeAttribute("style"); c.removeAttribute("aria-hidden");
         c.classList.remove("lbg-cu-hide");
@@ -109,11 +110,7 @@
           }
           im.removeAttribute("data-lbg-img");
         }
-        old.parentNode.insertBefore(c, old);
-        old.classList.add("lbg-cu-hide");
-        old.setAttribute("aria-hidden", "true");
-        old.style.setProperty("display", "none", "important");
-        window.__lbgCu4410 = 0;
+                window.__lbgCu4410 = 0;
       }));
     }
 
@@ -209,10 +206,31 @@
       });
     }
 
+
+    /* v2 safety net: if a visible grid image was left with sizes="0" (never loaded), give it the sizes of a sibling and load it. */
+    function fixSizes() {
+      if (location.pathname.replace(/\/+$/, "") !== CAT) return;
+      var imgs = document.querySelectorAll('.product-list-item img[sizes="0"]'), good = "";
+      if (!imgs.length) return;
+      var all = document.querySelectorAll(".product-list-item img[sizes]");
+      for (var j = 0; j < all.length; j++) { var z = all[j].getAttribute("sizes"); if (z && z !== "0") { good = z; break; } }
+      if (!good) return;
+      for (var i = 0; i < imgs.length; i++) {
+        var im = imgs[i], card = im.closest(".product-list-item");
+        if (!card || card.offsetParent === null) continue;
+        im.setAttribute("sizes", good);
+        var ds = im.getAttribute("data-src") || im.getAttribute("data-image");
+        if (ds && im.getAttribute("srcset")) {
+          im.setAttribute("srcset", [100, 300, 500, 750, 1000, 1500].map(function (w) { return ds + (ds.indexOf("?") < 0 ? "?format=" : "&format=") + w + "w " + w + "w"; }).join(", "));
+        }
+        if (ds) im.setAttribute("src", ds + (ds.indexOf("?") < 0 ? "?format=750w" : ""));
+      }
+    }
+
     var timer = 0;
     function run() {
       timer = 0;
-      safe(fixLinks)(); safe(swap4410)(); safe(productPage)(); safe(cartPage)();
+      safe(fixLinks)(); safe(swap4410)(); safe(fixSizes)(); safe(productPage)(); safe(cartPage)();
     }
     function sched() { if (!timer) timer = setTimeout(run, 250); }
     function start() {
