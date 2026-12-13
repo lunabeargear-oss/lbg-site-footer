@@ -4,6 +4,12 @@
    3) Any link to /ss-catalog/p/<slug> is pointed at /lunas-1st-quality-catalog/p/<slug>. */
 (function () {
   try {
+    /* Old catalog 4410 product page -> our own 4410 page (exact path only; keeps the query string). */
+    var pth = location.pathname.replace(/\/+$/, "");
+    if (pth === "/lunas-1st-quality-catalog/p/comfort-colors-4410-unisex-garment-dyed-heavyweight-long-sle") {
+      location.replace("/shop/p/adult-heavyweight-long-sleeve-pocket-tee" + location.search + location.hash);
+      return;
+    }
     if (window.__lbgCatUpsell) return;
     window.__lbgCatUpsell = 1;
     var CAT = "/lunas-1st-quality-catalog";
